@@ -7,8 +7,13 @@ of change per year.
 
 The transform and the coefficients are defined in the EUREF memo
 /Specifications for reference frame fixing in the analysis of a EUREF
-GPS campaign/ by Claude Boucher and Zuheir Altamimi. This module
-uses version 8 bis of this memo, published on 2011-May-18.
+GPS campaign/ by Claude Boucher and Zuheir Altamimi (version 8 bis,
+published on 2011-May-18), and its successor, /EUREF Technical Note 1:
+Relationship and Transformation between the International and the
+European Terrestrial Reference Systems/ by Zuheir Altamimi. The
+ITRF2014 coefficients come from the 2018 version of this note, and
+the ITRF2020 coefficients from the version of 2024-March-04
+(https://etrs89.ign.fr/pub/EUREF-TN-1-Mar-04-2024.pdf).
 
 The seven parameter transform of coordinates from frame A to frame B is
 defined as
@@ -58,7 +63,8 @@ desired, according to
    P(t) = P(t_0) + \dot{P}\times(t - t_0),
 
 where :math:`t_0` is the epoch at which the parameters are valid
-(2000.0 in this case), and :math:`t` is the epoch at which the ITRF
+(2000.0 for most frames, 2010.0 for ITRF2014 and 2015.0 for
+ITRF2020), and :math:`t` is the epoch at which the ITRF
 coordinates are observed or required. Both are in units of years.
 
 

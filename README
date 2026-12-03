@@ -5,7 +5,11 @@ Readme
 to and from the ETRF2000 reference frame of the ETRS89 system. It
 implements the transformations described in EUREF memo *Specifications
 for reference frame fixing in the analysis of a EUREF GPS campaign* by
-Boucher and Altamimi (2011).
+Boucher and Altamimi (2011), and in *EUREF Technical Note 1:
+Relationship and Transformation between the International and the
+European Terrestrial Reference Systems* by Altamimi (2018 for ITRF2014;
+version of 4 March 2024 for ITRF2020,
+https://etrs89.ign.fr/pub/EUREF-TN-1-Mar-04-2024.pdf).
 
 Requirements
 ------------
@@ -15,10 +19,10 @@ The following packages and tools are required:
 numpy
     All computations.
 
-nose
-    Running the unit tests.
+pytest
+    Running the unit tests and doctests.
 
-coverage
+pytest-cov
     Computing code coverage of the unit tests.
 
 numpydoc
@@ -51,7 +55,7 @@ The test suite is run with the command::
 
     user@host: ~/etrs-itrs/$ ./run-tests.sh
 
-This requires the ``nose`` and ``coverage`` packages, as well as the
-``nosetests`` script. It also builds the documentation and does
-static code analysis if ``pylint`` is present. 
+This requires the ``pytest`` and ``pytest-cov`` packages. It also
+builds the documentation and does static code analysis if ``pylint``
+is present.
 

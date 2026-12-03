@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PYTHONPATH="`pwd`/:`pwd`/doc/:$PYTHONPATH"
+export PYTHONPATH="`pwd`/:`pwd`/doc/:$PYTHONPATH"
 echo ""
 echo "PYTHONPATH=$PYTHONPATH"
 echo ""
@@ -9,27 +9,19 @@ pushd doc && make html && make latexpdf
 popd
 
 
-NOSETESTS=`which nosetests`
+PYTHON=${PYTHON:-python3}
 PYLINT=`which pylint`
 
-if [[ ! -f "$NOSETESTS" ]] ; then
-    NOSETESTS=`which nosetests2`
-fi
-
-if [[ ! -f "$NOSETESTS" ]] ; then
-    echo 'Cannot find nosetests or nosetests2';
+if ! $PYTHON -m pytest --version > /dev/null 2>&1 ; then
+    echo "Cannot find pytest for $PYTHON (pip install pytest pytest-cov)";
 else
-   echo "Using $NOSETESTS"
-   $NOSETESTS --with-doctest --with-coverage \
-              --exe \
-              --cover-package="etrsitrs" \
-              --cover-tests \
-              --cover-html \
-              --cover-html-dir=coverage \
-              --cover-erase \
-              -x $@
+    $PYTHON -m pytest --doctest-modules \
+                      --cov=etrsitrs \
+                      --cov-report=term \
+                      --cov-report=html:coverage \
+                      -x "$@" etrsitrs tests
 fi
 
 if [[ -f "$PYLINT" ]] ; then
-    $PYLINT --report=n --include-ids=y --variable-rgx='[a-z_][a-z0-9_]{1,30}$'  --disable=R0801,W0403 ./etrsitrs
+    $PYLINT --reports=n --variable-rgx='[a-z_][a-z0-9_]{1,30}$' --disable=R0801 ./etrsitrs
 fi

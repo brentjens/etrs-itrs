@@ -176,8 +176,8 @@ class DatumTransformation(object):
     ...     ref_epoch  = 2000.0)
     >>> transform
     DatumTransformation(from_frame = 'ITRF2008', to_frame = 'ETRF2000',
-            parameters = ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([  4.31968990e-09,   2.61314574e-08,  -4.22369679e-08])),
-            rates      = ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([  3.92699082e-10,   2.37558704e-09,  -3.83972435e-09])),
+            parameters = ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([ 4.31968990e-09,  2.61314574e-08, -4.22369679e-08])),
+            rates      = ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([ 3.92699082e-10,  2.37558704e-09, -3.83972435e-09])),
             ref_epoch  = 2000.0)
 
     The parameters are only valid for the reference epoch. If one
@@ -188,7 +188,7 @@ class DatumTransformation(object):
     >>> epoch = 2005.0
     >>> par_2005 = transform.propagate_parameters(epoch)
     >>> par_2005
-    ParameterSet(translate_m = array([ 0.0526,  0.0498, -0.0675]), term_d = 1.7400e-09, rotate_rad = array([  6.28318531e-09,   3.80093926e-08,  -6.14355897e-08]))
+    ParameterSet(translate_m = array([ 0.0526,  0.0498, -0.0675]), term_d = 1.7400e-09, rotate_rad = array([ 6.28318531e-09,  3.80093926e-08, -6.14355897e-08]))
 
     
     These propagated parameters can now be used to actually transform
