@@ -19,10 +19,10 @@ The following packages and tools are required:
 numpy
     All computations.
 
-nose
-    Running the unit tests.
+pytest
+    Running the unit tests and doctests.
 
-coverage
+pytest-cov
     Computing code coverage of the unit tests.
 
 numpydoc
@@ -55,7 +55,7 @@ The test suite is run with the command::
 
     user@host: ~/etrs-itrs/$ ./run-tests.sh
 
-This requires the ``nose`` and ``coverage`` packages, as well as the
-``nosetests`` script. It also builds the documentation and does
-static code analysis if ``pylint`` is present. 
+This requires the ``pytest`` and ``pytest-cov`` packages. It also
+builds the documentation and does static code analysis if ``pylint``
+is present.
 
