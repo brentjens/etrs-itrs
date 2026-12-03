@@ -23,7 +23,7 @@ class ParameterSet(object):
     **Examples**
 
     >>> ParameterSet((0.01, 0.02, 0.03), 3.14e-9, [-0.1, -0.2, -0.3])
-    ParameterSet(translate_m = array([ 0.01,  0.02,  0.03]), term_d = 3.1400e-09, rotate_rad = array([-0.1, -0.2, -0.3]))
+    ParameterSet(translate_m = array([0.01, 0.02, 0.03]), term_d = 3.1400e-09, rotate_rad = array([-0.1, -0.2, -0.3]))
     >>> ParameterSet((0.01, 0.02), 3.14e-9, [-0.1, -0.2, -0.3])
     Traceback (most recent call last):
     ...
@@ -52,15 +52,15 @@ class ParameterSet(object):
     ...                           1.34e-9, 
     ...                           array([0.891, 5.390, -8.712])*mas)
     >>> parameters
-    ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([  4.31968990e-09,   2.61314574e-08,  -4.22369679e-08]))
+    ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([ 4.31968990e-09,  2.61314574e-08, -4.22369679e-08]))
     >>> rates      = ParameterSet(array([0.1, 0.1, -1.8])*mm,
     ...                           0.08e-9, 
     ...                           array([0.081, 0.490, -0.792])*mas)
     >>> rates
-    ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([  3.92699082e-10,   2.37558704e-09,  -3.83972435e-09]))
+    ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([ 3.92699082e-10,  2.37558704e-09, -3.83972435e-09]))
     >>> ref_epoch = 2000.0
     >>> parameters + rates*(2010.0 - ref_epoch)
-    ParameterSet(translate_m = array([ 0.0531,  0.0503, -0.0765]), term_d = 2.1400e-09, rotate_rad = array([  8.24668072e-09,   4.98873278e-08,  -8.06342114e-08]))
+    ParameterSet(translate_m = array([ 0.0531,  0.0503, -0.0765]), term_d = 2.1400e-09, rotate_rad = array([ 8.24668072e-09,  4.98873278e-08, -8.06342114e-08]))
     
 
 
@@ -104,9 +104,9 @@ class ParameterSet(object):
 
         >>> ps = ParameterSet((0.01, 0.02, 0.03), 3.14e-9, [-0.1, -0.2, -0.3])
         >>> ps.matrix()
-        array([[  3.14000000e-09,   3.00000000e-01,  -2.00000000e-01],
-               [ -3.00000000e-01,   3.14000000e-09,   1.00000000e-01],
-               [  2.00000000e-01,  -1.00000000e-01,   3.14000000e-09]])
+        array([[ 3.14e-09,  3.00e-01, -2.00e-01],
+               [-3.00e-01,  3.14e-09,  1.00e-01],
+               [ 2.00e-01, -1.00e-01,  3.14e-09]])
         '''
         r_1, r_2, r_3 = self.rotate_rad
         return array([[self.term_d, -r_3       ,  r_2],

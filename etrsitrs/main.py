@@ -139,8 +139,8 @@ class ETRF2000(DatumTransformation):
     ...          [ 0.1,  0.1,  -1.8, 0.08, 0.081, 0.490, -0.792],
     ...          2000.0)
     ETRF2000(from_frame = 'ITRF2008', to_frame = 'ETRF2000',
-            parameters = ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([  4.31968990e-09,   2.61314574e-08,  -4.22369679e-08])),
-            rates      = ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([  3.92699082e-10,   2.37558704e-09,  -3.83972435e-09])),
+            parameters = ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([ 4.31968990e-09,  2.61314574e-08, -4.22369679e-08])),
+            rates      = ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([ 3.92699082e-10,  2.37558704e-09, -3.83972435e-09])),
             ref_epoch  = 2000.0)
    
     '''
@@ -257,13 +257,13 @@ def find_transform(from_frame, to_frame):
 
     >>> find_transform('ETRF2000', 'ITRF2000')
     ETRF2000(from_frame = 'ITRF2000', to_frame = 'ETRF2000',
-            parameters = ParameterSet(translate_m = array([ 0.054,  0.051, -0.048]), term_d = 0.0000e+00, rotate_rad = array([  4.31968990e-09,   2.61314574e-08,  -4.22369679e-08])),
-            rates      = ParameterSet(translate_m = array([ 0.,  0.,  0.]), term_d = 0.0000e+00, rotate_rad = array([  3.92699082e-10,   2.37558704e-09,  -3.83972435e-09])),
+            parameters = ParameterSet(translate_m = array([ 0.054,  0.051, -0.048]), term_d = 0.0000e+00, rotate_rad = array([ 4.31968990e-09,  2.61314574e-08, -4.22369679e-08])),
+            rates      = ParameterSet(translate_m = array([0., 0., 0.]), term_d = 0.0000e+00, rotate_rad = array([ 3.92699082e-10,  2.37558704e-09, -3.83972435e-09])),
             ref_epoch  = 2000.0)
     >>> find_transform('ITRF2008', 'ETRF2000')
     ETRF2000(from_frame = 'ITRF2008', to_frame = 'ETRF2000',
-            parameters = ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([  4.31968990e-09,   2.61314574e-08,  -4.22369679e-08])),
-            rates      = ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([  3.92699082e-10,   2.37558704e-09,  -3.83972435e-09])),
+            parameters = ParameterSet(translate_m = array([ 0.0521,  0.0493, -0.0585]), term_d = 1.3400e-09, rotate_rad = array([ 4.31968990e-09,  2.61314574e-08, -4.22369679e-08])),
+            rates      = ParameterSet(translate_m = array([ 0.0001,  0.0001, -0.0018]), term_d = 8.0000e-11, rotate_rad = array([ 3.92699082e-10,  2.37558704e-09, -3.83972435e-09])),
             ref_epoch  = 2000.0)
     >>> find_transform('ITRF1833', 'ETRF2000')
     Traceback (most recent call last):
