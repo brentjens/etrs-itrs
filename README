@@ -5,7 +5,11 @@ Readme
 to and from the ETRF2000 reference frame of the ETRS89 system. It
 implements the transformations described in EUREF memo *Specifications
 for reference frame fixing in the analysis of a EUREF GPS campaign* by
-Boucher and Altamimi (2011).
+Boucher and Altamimi (2011), and in *EUREF Technical Note 1:
+Relationship and Transformation between the International and the
+European Terrestrial Reference Systems* by Altamimi (2018 for ITRF2014;
+version of 4 March 2024 for ITRF2020,
+https://etrs89.ign.fr/pub/EUREF-TN-1-Mar-04-2024.pdf).
 
 Requirements
 ------------

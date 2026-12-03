@@ -105,7 +105,8 @@ class ETRF2000(DatumTransformation):
     r'''
     ETRF2000 is a subclass of *DatumTransformation* that makes it
     possible to specify the 14 parameters from Boucher and Altamimi
-    (2011) in the units used in their memo. That is, first the three
+    (2011) and EUREF Technical Note 1 (Altamimi 2018, 2024) in the
+    units used in those documents. That is, first the three
     translations in mm, then term D in units of :math:`10^{-9}`
     followed by the three rotations in mas. The *to_frame* is set to
     'ETRF2000'.
@@ -161,14 +162,19 @@ class ETRF2000(DatumTransformation):
 
 
 
-# Coefficients from Boucher and Altamimi (2011)
-# "Memo: specifications for reference frame fixing in the analysis of
-# a EUREF GPS campaign"
-# http://etrs89.ensg.ign.fr/memo-V7.pdf
-# ITRF 2014 coefficients from Altamini (2018)
+# ITRF2020 coefficients from Altamimi (2024)
+# "EUREF Technical Note 1: Relationship and Transformation between
+# the International and the European Terrestrial Reference Systems",
+# version March 4, 2024, Table 4 (ITRFyy -> ETRF2000 at epoch 2015.0)
+# https://etrs89.ign.fr/pub/EUREF-TN-1-Mar-04-2024.pdf
+# ITRF2014 coefficients from Altamimi (2018)
 # "EUREF Technical Note 1: Relationship and Transformation between
 # the International and the European Terrestrial Reference Systems"
 # http://etrs89.ensg.ign.fr/pub/EUREF-TN-1.pdf
+# All other coefficients from Boucher and Altamimi (2011)
+# "Memo: specifications for reference frame fixing in the analysis of
+# a EUREF GPS campaign"
+# http://etrs89.ensg.ign.fr/memo-V7.pdf
 #                          |'T1' |'T2' |'T3'  |'D'   |'R1'  |'R2'  |'R3'   |
 #                          |(mm) |(mm) |(mm)  |x 1e-9|(mas) |(mas) |(mas)  |
 TRANSFORM_TABLE = [
